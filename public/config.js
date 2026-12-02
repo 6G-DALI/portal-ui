@@ -25,9 +25,6 @@ window.__DALI_CONFIG__ = {
   repoApiUrl: 'https://dspace.sparkworks.net',
   searchApiUrl: 'https://search.dspace.sparkworks.net',
 
-  // Pipelines — fill these in once the services have public hostnames.
-  orchestratorUrl: '',
-
   // Interoperability
   northboundApiUrl: '',
   edcConnectorUrl: '',
@@ -36,6 +33,10 @@ window.__DALI_CONFIG__ = {
   // placeholder figures; point this at an endpoint returning
   // { datasets, catalogues, pipelines, models } to show real ones.
   statsApiUrl: '',
+
+  // DataOps orchestrator base URL; the Users page calls its /users endpoints.
+  // Empty hides the page.
+  orchestratorUrl: '',
 
   // Platform
   authUrl: 'https://auth.dspace.sparkworks.net/auth',

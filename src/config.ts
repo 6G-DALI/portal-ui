@@ -28,12 +28,14 @@ import { resolveConfig, DALI_ENV_KEYS, type DaliBaseConfig } from '@6g-dali/ui-s
 export interface PortalConfig extends DaliBaseConfig {
   repoApiUrl: string
   searchApiUrl: string
-  orchestratorUrl: string
   northboundApiUrl: string
   edcConnectorUrl: string
   /* Endpoint returning the landing-page counts. Empty means "not wired up yet",
      and the portal falls back to placeholder figures — see lib/stats.ts. */
   statsApiUrl: string
+  /* Base URL of the DataOps orchestrator API (no trailing path). User
+     management calls its /users endpoints; empty hides the Users page. */
+  orchestratorUrl: string
 }
 
 export const config = resolveConfig<PortalConfig>({
@@ -56,10 +58,10 @@ export const config = resolveConfig<PortalConfig>({
 
     repoApiUrl: 'https://dspace.sparkworks.net',
     searchApiUrl: 'https://search.dspace.sparkworks.net',
-    orchestratorUrl: '',
     northboundApiUrl: '',
     edcConnectorUrl: '',
     statsApiUrl: '',
+    orchestratorUrl: '',
   },
   envKeys: {
     // The shared names (VITE_DALI_URL, VITE_AUTH_URL, …) come from the package,
@@ -68,10 +70,10 @@ export const config = resolveConfig<PortalConfig>({
 
     repoApiUrl: 'VITE_REPO_API_URL',
     searchApiUrl: 'VITE_SEARCH_API_URL',
-    orchestratorUrl: 'VITE_ORCHESTRATOR_URL',
     northboundApiUrl: 'VITE_NORTHBOUND_API_URL',
     edcConnectorUrl: 'VITE_EDC_CONNECTOR_URL',
     statsApiUrl: 'VITE_STATS_API_URL',
+    orchestratorUrl: 'VITE_ORCHESTRATOR_URL',
   },
   // Passed in rather than read inside the package: `import.meta.env` is
   // substituted by Vite in *this* file, and a pre-bundled dependency cannot

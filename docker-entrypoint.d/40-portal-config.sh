@@ -49,10 +49,10 @@ for pair in \
   'mlopsUrl:VITE_MLOPS_URL' \
   'repoApiUrl:VITE_REPO_API_URL' \
   'searchApiUrl:VITE_SEARCH_API_URL' \
-  'orchestratorUrl:VITE_ORCHESTRATOR_URL' \
   'northboundApiUrl:VITE_NORTHBOUND_API_URL' \
   'edcConnectorUrl:VITE_EDC_CONNECTOR_URL' \
   'statsApiUrl:VITE_STATS_API_URL' \
+  'orchestratorUrl:VITE_ORCHESTRATOR_URL' \
   'authUrl:VITE_AUTH_URL' \
   'keycloakRealm:VITE_KEYCLOAK_REALM' \
   'keycloakClientId:VITE_KEYCLOAK_CLIENT_ID'

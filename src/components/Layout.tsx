@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { FiGrid, FiUser } from 'react-icons/fi'
+import { FiGrid, FiUser, FiUsers } from 'react-icons/fi'
 import {
   AppShell,
   BrandLogo,
@@ -9,6 +9,7 @@ import {
   type NavItem,
 } from '@6g-dali/ui-shell'
 import keycloak, { appRedirectUri, clearStoredTokens } from '../auth/keycloak'
+import { canManageUsers } from '../auth/permissions'
 import { config } from '../config'
 import type { NavigateFn, View } from '../types'
 
@@ -28,36 +29,46 @@ import type { NavigateFn, View } from '../types'
 const NAV_ITEMS: NavItem<View>[] = [
   { label: 'Overview', view: 'overview', icon: FiGrid },
   { label: 'My account', view: 'account', icon: FiUser },
+  { label: 'Users', view: 'users', icon: FiUsers },
 ]
 
 const PAGE_LABEL: Record<View, string> = {
   overview: 'Overview',
   account: 'My account',
+  users: 'Users',
 }
 
 interface LayoutProps {
   view: View
+  userId?: string
   onNavigate: NavigateFn
   children: ReactNode
 }
 
-export default function Layout({ view, onNavigate, children }: LayoutProps) {
+export default function Layout({ view, userId, onNavigate, children }: LayoutProps) {
   // Two levels at most, so the trail is built inline rather than from a table.
   // AppShell renders the last crumb as the inactive current page (§7.3), which
   // is why 'Overview' needs no special casing when it is the only entry.
   const breadcrumbs: Crumb[] =
     view === 'overview'
       ? [{ label: PAGE_LABEL.overview }]
-      : [
-          { label: PAGE_LABEL.overview, onSelect: () => onNavigate('overview') },
-          { label: PAGE_LABEL[view] },
-        ]
+      : view === 'users' && userId
+        ? [
+            { label: PAGE_LABEL.overview, onSelect: () => onNavigate('overview') },
+            { label: PAGE_LABEL.users, onSelect: () => onNavigate('users') },
+            { label: 'User details' },
+          ]
+        : [
+            { label: PAGE_LABEL.overview, onSelect: () => onNavigate('overview') },
+            { label: PAGE_LABEL[view] },
+          ]
 
   return (
     <AppShell<View>
       brand={<BrandLogo product="Portal" />}
       homeView="overview"
-      nav={NAV_ITEMS}
+      // Users is offered only to user admins; the orchestrator enforces the same.
+      nav={canManageUsers() ? NAV_ITEMS : NAV_ITEMS.filter(item => item.view !== 'users')}
       activeView={view}
       onNavigate={onNavigate}
       tools={daliTools(config)}

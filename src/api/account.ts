@@ -60,7 +60,7 @@ export class AccountApiError extends Error {
 }
 
 /** Refresh the token if it is close to expiry, then return the bearer header. */
-async function authHeader(): Promise<Record<string, string>> {
+export async function authHeader(): Promise<Record<string, string>> {
   try {
     if (await keycloak.updateToken(30)) persistTokens()
   } catch {
