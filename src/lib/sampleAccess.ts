@@ -26,7 +26,7 @@ export function availableFor(access: UserAccess): UserAccess['availableTestbeds'
 const item = (i: Omit<AccessItem, 'editable'> & { editable?: boolean }): AccessItem => ({ editable: true, ...i })
 
 function services(
-  dataops: boolean,
+  dataops: 0 | 1 | 2 | 3, // 0 none, 1 viewer, 2 operator, 3 manager
   mlopsUser: string | boolean,
   mlopsAdmin: boolean,
   testbedAdmin = false,
@@ -38,8 +38,16 @@ function services(
       title: 'DataOps',
       items: [
         item({
-          kind: 'group', id: '/dataops-operators', label: 'Operator', granted: dataops,
-          description: 'Runs pipelines, reads datasets and manages the DataOps services.',
+          kind: 'group', id: '/dataops-viewers', label: 'Viewer', granted: dataops === 1,
+          description: 'Sees DAGs, runs and datasets; cannot start or change anything. Each level includes the ones before it, so one is enough.',
+        }),
+        item({
+          kind: 'group', id: '/dataops-operators', label: 'Operator', granted: dataops === 2,
+          description: 'Also starts runs, submits datasets and manages the DataOps services. Each level includes the ones before it, so one is enough.',
+        }),
+        item({
+          kind: 'group', id: '/dataops-managers', label: 'Manager', granted: dataops === 3,
+          description: 'Also pauses and unpauses DAGs and creates DAGs and tasks. Each level includes the ones before it, so one is enough.',
         }),
       ],
     },
@@ -83,7 +91,7 @@ export const SAMPLES: Record<SampleKey, { label: string; access: UserAccess }> =
     access: {
       testbedAdmin: false,
       userAdmin: false,
-      services: services(true, '/6g-dali', false),
+      services: services(2, '/6g-dali', false),
       testbeds: [
         { ...ALL_TESTBEDS[0], administrator: true, catalogueLevel: 'publisher' },
         { ...ALL_TESTBEDS[1], administrator: false, catalogueLevel: 'contributor' },
@@ -99,7 +107,7 @@ export const SAMPLES: Record<SampleKey, { label: string; access: UserAccess }> =
     access: {
       testbedAdmin: true,
       userAdmin: true,
-      services: services(true, true, true, true, true),
+      services: services(3, true, true, true, true),
       testbeds: [],
       orphanGroups: [],
       availableTestbeds: ALL_TESTBEDS,
@@ -110,7 +118,7 @@ export const SAMPLES: Record<SampleKey, { label: string; access: UserAccess }> =
     access: {
       testbedAdmin: false,
       userAdmin: false,
-      services: services(false, false, false),
+      services: services(0, false, false),
       testbeds: [],
       orphanGroups: [],
       availableTestbeds: ALL_TESTBEDS,
