@@ -43,11 +43,11 @@ function services(
         }),
         item({
           kind: 'group', id: '/dataops-operators', label: 'Operator', granted: dataops === 2,
-          description: 'Also starts runs, submits datasets and manages the DataOps services. Each level includes the ones before it, so one is enough.',
+          description: 'Also starts and re-runs DAGs and submits and deletes datasets. Each level includes the ones before it, so one is enough.',
         }),
         item({
           kind: 'group', id: '/dataops-managers', label: 'Manager', granted: dataops === 3,
-          description: 'Also pauses and unpauses DAGs and creates DAGs and tasks. Each level includes the ones before it, so one is enough.',
+          description: 'Also pauses and unpauses DAGs, creates DAGs and tasks, and registers services. Each level includes the ones before it, so one is enough.',
         }),
       ],
     },
