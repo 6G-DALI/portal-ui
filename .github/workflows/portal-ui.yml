@@ -51,6 +51,7 @@ jobs:
           tags: |
             type=sha,prefix=
             type=raw,value=latest,enable=${{ github.ref == 'refs/heads/main' }}
+            type=raw,value=develop,enable=${{ github.ref == 'refs/heads/develop' }}
 
       # The Dockerfile runs `npm run build`, which is `tsc --noEmit && vite build`,
       # so a type error fails the image build — no separate check job needed.
